@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RED FLAG DETECTOR &amp; TRANSLATE HATI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#0B0B0D] text-white selection:bg-[#FF1E42] selection:text-white antialiased">
+
+  <!-- ==================== MODE PENYAMARAN (PANIC BUTTON) ==================== -->
+  <button id="stealthToggleBtn" onclick="toggleStealthMode()" title="Tombol Darurat! Ubah jadi halaman belajar Matematika"
+    class="fixed top-4 right-4 z-[9999] flex items-center gap-2 rounded-full border border-white/20 bg-zinc-900/95 px-4 py-2.5 text-xs font-bold tracking-wide text-white shadow-2xl backdrop-blur-md transition hover:scale-105 hover:border-[#FF1E42] cursor-pointer">
+    <span class="inline-block h-2.5 w-2.5 rounded-full bg-[#FF1E42] animate-ping"></span>
+    <span id="stealthBtnLabel">MODE PENYAMARAN</span>
+  </button>
+
+  <div id="stealthOverlay" class="fixed inset-0 z-[9990] hidden overflow-y-auto bg-[#F8FAFC] text-slate-900">
+    <div class="mx-auto max-w-4xl px-6 py-10">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="rounded bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-800">Matematika Wajib • Kelas X Semester 1</span>
+          <h1 id="stealthPageTitle" class="mt-2 text-2xl font-bold text-slate-900">Teorema Pythagoras &amp; Penerapannya</h1>
+        </div>
+        <button onclick="toggleStealthMode()" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 cursor-pointer">
+          Kembali ke Portal Utama
+        </button>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-800">1. Konsep Dasar Segitiga Siku-Siku</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Pada segitiga siku-siku dengan panjang sisi siku-siku <strong>a</strong> dan <strong>b</strong> serta sisi miring (hipotenusa) <strong>c</strong>, berlaku hubungan:
+          </p>
+          <div class="my-4 rounded-xl bg-slate-100 p-4 text-center font-mono text-lg font-bold text-blue-900">
+            c² = a² + b²
+          </div>
+          <ul class="space-y-2 text-sm text-slate-600">
+            <li>• Mencari sisi miring: <strong>c = √(a² + b²)</strong></li>
+            <li>• Mencari sisi tegak: <strong>a = √(c² - b²)</strong></li>
+            <li>• Tripel Pythagoras umum: (3, 4, 5), (5, 12, 13), (8, 15, 17)</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-800">2. Kalkulator Latihan Soal Cepat</h2>
+          <p class="mt-1 text-xs text-slate-500">Hitung panjang sisi miring (c) dari sisi a dan b.</p>
+          <div class="mt-4 space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700">Panjang Sisi a (cm)</label>
+              <input id="pythaA" type="number" value="6" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700">Panjang Sisi b (cm)</label>
+              <input id="pythaB" type="number" value="8" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none" />
+            </div>
+            <button onclick="calcPythagoras()" class="w-full rounded-lg bg-blue-600 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 cursor-pointer">
+              Hitung Hipotenusa (c)
+            </button>
+            <div id="pythaResult" class="rounded-xl bg-blue-50 p-3 text-sm font-semibold text-blue-900">
+              Hasil: c = √(6² + 8²) = √100 = 10 cm
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APLIKASI UTAMA ==================== -->
+  <div id="mainApp" class="min-h-screen flex flex-col">
+    <!-- Top Notice Bar -->
+    <div class="border-b border-white/10 bg-[#141418] px-4 py-2.5 text-center text-xs text-zinc-300">
+      <strong>Catatan Bijak:</strong> Setiap orang unik &amp; tidak bisa disamaratakan. Web ini untuk hiburan, refleksi, dan latihan peka — <strong>komunikasi langsung tetap nomor satu!</strong>
+    </div>
+
+    <!-- Header & Menu Halaman Terpisah -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0B0B0D]/95 backdrop-blur-lg">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 pr-44 sm:pr-48">
+        <button type="button" onclick="switchPage('beranda')" class="flex items-center gap-2.5 text-left cursor-pointer">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF1E42] text-sm font-extrabold shadow-lg shadow-[#FF1E42]/30">RF</span>
+          <div>
+            <div class="font-display text-sm font-bold tracking-tight text-white sm:text-base">RED FLAG DETECTOR <span class="text-[#FF4D8D]">&amp; TRANSLATE HATI</span></div>
+            <div class="text-[11px] text-zinc-400">Setiap menu membuka halaman terpisah</div>
+          </div>
+        </button>
+
+        <nav class="hidden items-center gap-1 lg:flex text-xs font-semibold">
+          <button type="button" data-nav="beranda" onclick="switchPage('beranda')" class="nav-tab rounded-lg px-3 py-2 cursor-pointer">Dashboard</button>
+          <button type="button" data-nav="tes-redflag" onclick="switchPage('tes-redflag')" class="nav-tab rounded-lg px-3 py-2 cursor-pointer">Tes Red Flag</button>
+          <button type="button" data-nav="cek-chat" onclick="switchPage('cek-chat')" class="nav-tab rounded-lg px-3 py-2 cursor-pointer">Cek Chat</button>
+          <button type="button" data-nav="translate-hati" onclick="switchPage('translate-hati')" class="nav-tab rounded-lg px-3 py-2 cursor-pointer">Translate Hati</button>
+          <button type="button" data-nav="kalkulator" onclick="switchPage('kalkulator')" class="nav-tab rounded-lg px-3 py-2 cursor-pointer">Bucin &amp; Jodoh</button>
+          <button type="button" data-nav="mini-games" onclick="switchPage('mini-games')" class="nav-tab rounded-lg px-3 py-2 cursor-pointer">Mini Game</button>
+          <button type="button" data-nav="curhat-jurnal" onclick="switchPage('curhat-jurnal')" class="nav-tab rounded-lg px-3 py-2 cursor-pointer">Curhat &amp; Jurnal</button>
+          <button type="button" data-nav="darurat" onclick="switchPage('darurat')" class="nav-tab rounded-lg px-3 py-2 cursor-pointer">Kit Darurat</button>
+        </nav>
+      </div>
+
+      <!-- Mobile Quick Menu Tabs -->
+      <div class="flex gap-2 overflow-x-auto border-t border-white/5 px-4 py-2 lg:hidden text-xs font-semibold">
+        <button type="button" data-nav="beranda" onclick="switchPage('beranda')" class="nav-tab shrink-0 rounded-full px-3 py-1.5 cursor-pointer">Dashboard</button>
+        <button type="button" data-nav="tes-redflag" onclick="switchPage('tes-redflag')" class="nav-tab shrink-0 rounded-full px-3 py-1.5 cursor-pointer">Tes Red Flag</button>
+        <button type="button" data-nav="cek-chat" onclick="switchPage('cek-chat')" class="nav-tab shrink-0 rounded-full px-3 py-1.5 cursor-pointer">Cek Chat</button>
+        <button type="button" data-nav="translate-hati" onclick="switchPage('translate-hati')" class="nav-tab shrink-0 rounded-full px-3 py-1.5 cursor-pointer">Translate Hati</button>
+        <button type="button" data-nav="kalkulator" onclick="switchPage('kalkulator')" class="nav-tab shrink-0 rounded-full px-3 py-1.5 cursor-pointer">Bucin &amp; Jodoh</button>
+        <button type="button" data-nav="mini-games" onclick="switchPage('mini-games')" class="nav-tab shrink-0 rounded-full px-3 py-1.5 cursor-pointer">Mini Game</button>
+        <button type="button" data-nav="curhat-jurnal" onclick="switchPage('curhat-jurnal')" class="nav-tab shrink-0 rounded-full px-3 py-1.5 cursor-pointer">Curhat &amp; Jurnal</button>
+        <button type="button" data-nav="darurat" onclick="switchPage('darurat')" class="nav-tab shrink-0 rounded-full px-3 py-1.5 cursor-pointer">Kit Darurat</button>
+      </div>
+    </header>
+
+    <!-- ==================== HALAMAN 1: DASHBOARD BERANDA ==================== -->
+    <section id="page-beranda" class="page-view relative overflow-hidden bg-grid-pattern flex-1">
+      <div class="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#FF1E42]/20 blur-[110px]"></div>
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:py-16">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#FF1E42]/40 bg-[#FF1E42]/10 px-3.5 py-1 text-xs font-bold text-[#FF6B84]">
+              <span>MERAH • HITAM • PUTIH</span>
+              <span>•</span>
+              <span>HALAMAN TERPISAH PER FITUR</span>
+            </div>
+            <h1 class="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Cek Red Flag, Bedah Chat &amp; <span class="text-[#FF1E42]">Translate Isi Hati</span>
+            </h1>
+            <p class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+              <em>"Cek dulu sebelum baper, jangan sampai nyesel kemudian"</em> — klik salah satu menu atau kartu di bawah untuk membuka halaman fiturnya secara terpisah tanpa menggulir panjang.
+            </p>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              <button type="button" onclick="switchPage('tes-redflag')" class="rounded-xl bg-[#FF1E42] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#FF1E42]/30 transition hover:bg-[#e01637] cursor-pointer">
+                Buka Halaman Tes Red Flag
+              </button>
+              <button type="button" onclick="switchPage('cek-chat')" class="rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10 cursor-pointer">
+                Buka Halaman Cek Chat
+              </button>
+              <button type="button" onclick="switchPage('translate-hati')" class="rounded-xl border border-[#FF4D8D]/40 bg-[#FF4D8D]/10 px-6 py-3.5 text-sm font-bold text-[#FF85B3] transition hover:bg-[#FF4D8D]/20 cursor-pointer">
+                Buka Translate Hati
+              </button>
+            </div>
+
+            <!-- Jam Rawan Baper Mini Banner -->
+            <div class="mt-8 rounded-2xl border border-white/10 bg-[#141418]/90 p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Jam Rawan Baper Hari Ini</span>
+                <span id="currentJamRawanBadge" class="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">Memuat status jam...</span>
+              </div>
+              <div class="mt-3 grid gap-2 text-xs text-zinc-300 sm:grid-cols-3">
+                <div class="rounded-xl bg-white/5 p-2.5"><strong>23.00–01.00:</strong> Rawan overthinking &amp; kangen. Hindari bahas hal sensitif!</div>
+                <div class="rounded-xl bg-white/5 p-2.5"><strong>15.00 Sore:</strong> Rawan laper &amp; badmood. Kasih makan dulu sebelum diskusi!</div>
+                <div class="rounded-xl bg-white/5 p-2.5"><strong>Senin Pagi:</strong> Energi masih seret. Jangan pancing drama!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Launch Cards -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl border border-white/15 bg-[#141418] p-6 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Navigasi Halaman</div>
+                  <div class="font-display text-xl font-bold text-white">Pilih Fitur yang Ingin Dibuka</div>
+                </div>
+                <span class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-400">Multi-Tab</span>
+              </div>
+
+              <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+                <button type="button" onclick="switchPage('tes-redflag')" class="rounded-2xl border border-white/10 bg-[#0B0B0D] p-3.5 text-left hover:border-[#FF1E42] cursor-pointer">
+                  <div class="font-bold text-white">Tes Red Flag</div>
+                  <div class="mt-0.5 text-zinc-400">24 bank soal + kartu PNG</div>
+                </button>
+                <button type="button" onclick="switchPage('cek-chat')" class="rounded-2xl border border-white/10 bg-[#0B0B0D] p-3.5 text-left hover:border-[#FF1E42] cursor-pointer">
+                  <div class="font-bold text-white">Cek Chat</div>
+                  <div class="mt-0.5 text-zinc-400">Auto-blur + mode penenang</div>
+                </button>
+                <button type="button" onclick="switchPage('translate-hati')" class="rounded-2xl border border-white/10 bg-[#0B0B0D] p-3.5 text-left hover:border-[#FF4D8D] cursor-pointer">
+                  <div class="font-bold text-white">Translate Hati</div>
+                  <div class="mt-0.5 text-zinc-400">Cowok, cewek &amp; "Versi Dia"</div>
+                </button>
+                <button type="button" onclick="switchPage('kalkulator')" class="rounded-2xl border border-white/10 bg-[#0B0B0D] p-3.5 text-left hover:border-amber-400 cursor-pointer">
+                  <div class="font-bold text-white">Bucin &amp; Jodoh</div>
+                  <div class="mt-0.5 text-zinc-400">Kalkulator &amp; cek mantan</div>
+                </button>
+                <button type="button" onclick="switchPage('mini-games')" class="rounded-2xl border border-white/10 bg-[#0B0B0D] p-3.5 text-left hover:border-emerald-400 cursor-pointer">
+                  <div class="font-bold text-white">Mini Game</div>
+                  <div class="mt-0.5 text-zinc-400">Hindari Red Flag &amp; swipe</div>
+                </button>
+                <button type="button" onclick="switchPage('curhat-jurnal')" class="rounded-2xl border border-white/10 bg-[#0B0B0D] p-3.5 text-left hover:border-sky-400 cursor-pointer">
+                  <div class="font-bold text-white">Curhat &amp; Jurnal</div>
+                  <div class="mt-0.5 text-zinc-400">Voting anonim &amp; brankas</div>
+                </button>
+              </div>
+
+              <button type="button" onclick="switchPage('darurat')" class="mt-4 w-full rounded-2xl border border-[#FF1E42]/30 bg-[#FF1E42]/10 p-3.5 text-left text-xs text-rose-200 hover:bg-[#FF1E42]/20 cursor-pointer">
+                <strong>Kit Darurat &amp; Bantuan:</strong> Tombol kabur, roda nasib anti-ribut, template chat &amp; kontak bantuan resmi.
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: TES RED FLAG ==================== -->
+    <section id="page-tes-redflag" class="page-view hidden py-12 flex-1">
+      <div class="mx-auto max-w-5xl px-4">
+        <div class="mb-6">
+          <button type="button" onclick="switchPage('beranda')" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">
+            ← Kembali ke Dashboard
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#FF1E42]">Halaman Tes Red Flag</span>
+            <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">Tes Red Flag vs Green Flag (10 Soal Acak)</h2>
+            <p class="mt-2 max-w-2xl text-sm text-zinc-400">
+              Jawab jujur sesuai kondisi gebetan, pacar, atau mantannya. Hasilnya langsung keluar lengkap dengan <strong>Kartu Hasil PNG</strong> siap upload ke TikTok / Story IG!
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="targetNameInput" type="text" maxlength="24" placeholder="Inisial/Nama (misal: R***)"
+              class="rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:border-[#FF1E42] focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="quizContainer" class="mt-8 space-y-4"></div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#141418] p-5">
+          <div id="quizProgressText" class="text-sm font-semibold text-zinc-300">Terjawab: 0 / 10 pertanyaan</div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="resetQuiz()" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">
+              Reset Jawaban
+            </button>
+            <button type="button" onclick="calculateRedFlag()" class="rounded-xl bg-[#FF1E42] px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#FF1E42]/25 hover:bg-[#e01637] cursor-pointer">
+              Lihat Hasil Tes
+            </button>
+          </div>
+        </div>
+
+        <!-- Hasil Tes & Kartu PNG -->
+        <div id="quizResultBox" class="mt-8 hidden rounded-3xl border border-white/15 bg-[#141418] p-6 sm:p-8">
+          <div class="grid items-center gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-7 space-y-4">
+              <div id="quizBadge" class="inline-block rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider"></div>
+              <h3 id="quizHeadline" class="font-display text-2xl font-bold text-white sm:text-3xl"></h3>
+              <p id="quizDescription" class="text-sm leading-relaxed text-zinc-300"></p>
+
+              <div class="rounded-2xl border border-white/10 bg-[#0B0B0D] p-4 text-xs text-zinc-300">
+                <strong class="text-white">Cara Jadi Lebih Baik / Langkah Aman:</strong>
+                <p id="quizActionTip" class="mt-1 leading-relaxed"></p>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button type="button" onclick="downloadResultCardPNG()" class="rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-black transition hover:bg-zinc-200 cursor-pointer">
+                  Download Kartu Hasil (PNG)
+                </button>
+                <button id="tombolKaburBtn" type="button" onclick="switchPage('darurat')" class="hidden rounded-xl bg-[#FF1E42] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#FF1E42]/30 hover:bg-[#e01637] cursor-pointer">
+                  TOMBOL KABUR &amp; BANTUAN
+                </button>
+                <button type="button" onclick="saveCurrentCaseToJournal()" class="rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-bold text-white hover:bg-white/10 cursor-pointer">
+                  Simpan ke Jurnal Bukti
+                </button>
+              </div>
+              <div id="pngDownloadStatus" class="text-xs font-semibold text-emerald-400"></div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div class="mb-2 text-xs font-semibold text-zinc-400">Preview Kartu Share TikTok / IG Story</div>
+              <canvas id="resultCardCanvas" width="540" height="680" class="w-full max-w-[340px] rounded-2xl border border-white/15 shadow-2xl"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 3: CEK CHAT & BUKTI NGOMONG ==================== -->
+    <section id="page-cek-chat" class="page-view hidden bg-[#101014] py-12 flex-1">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-6">
+          <button type="button" onclick="switchPage('beranda')" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">
+            ← Kembali ke Dashboard
+          </button>
+        </div>
+
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#FF1E42]">Halaman Cek Chat</span>
+          <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">Cek Chat — Bukti Ngomong &amp; Auto-Sensor</h2>
+          <p class="mt-2 text-sm text-zinc-400">
+            Tempel isi chat atau upload screenshot chat. Nama &amp; foto profil otomatis di-blur saat pratinjau, plus ada <strong>Hasil Penenang</strong> biar nggak gampang overthinking!
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-6 space-y-4 rounded-3xl border border-white/10 bg-[#141418] p-6">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300">1. Upload Screenshot Chat (Opsional, Auto-Blur Nama/Header)</label>
+              <input id="chatImageInput" type="file" accept="image/*" onchange="handleChatImageUpload(event)"
+                class="mt-2 block w-full cursor-pointer rounded-xl border border-dashed border-white/20 bg-[#0B0B0D] p-3 text-xs text-zinc-300 file:mr-3 file:rounded-lg file:border-0 file:bg-[#FF1E42] file:px-3 py-1.5 file:font-bold file:text-white" />
+              <div id="chatPreviewWrapper" class="mt-3 hidden">
+                <div class="mb-1 flex items-center justify-between text-[11px] text-zinc-400">
+                  <span>Pratinjau (Area nama/header otomatis disensor)</span>
+                  <button type="button" onclick="clearChatImage()" class="text-[#FF5C77] hover:underline cursor-pointer">Hapus gambar</button>
+                </div>
+                <div class="relative overflow-hidden rounded-xl border border-white/10 bg-black">
+                  <img id="chatPreviewImg" alt="Pratinjau chat" class="max-h-52 w-full object-contain" />
+                  <div class="pointer-events-none absolute inset-x-0 top-0 h-14 bg-white/45 backdrop-blur-xl flex items-center justify-center">
+                    <span class="rounded bg-black/75 px-2.5 py-0.5 text-[11px] font-bold text-white">AUTO-BLUR IDENTITAS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between">
+                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300">2. Tempel Potongan Chat (Bisa Edit / Pakai Contoh)</label>
+                <div class="flex gap-2">
+                  <button type="button" onclick="loadSampleChat('redflag')" class="rounded-lg bg-[#FF1E42]/15 px-2.5 py-1 text-[11px] font-bold text-[#FF6B84] hover:bg-[#FF1E42]/25 cursor-pointer">Contoh Red Flag</button>
+                  <button type="button" onclick="loadSampleChat('greenflag')" class="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/25 cursor-pointer">Contoh Green Flag</button>
+                </div>
+              </div>
+              <textarea id="chatTextInput" rows="7" placeholder="Contoh:&#10;Aku (09.00): Pagi sayang, udah sarapan?&#10;Dia (22.45): hmm&#10;Aku (22.46): Kamu sibuk ya?&#10;Dia (besoknya 14.00): terserah"
+                class="mt-2 w-full rounded-2xl border border-white/15 bg-[#0B0B0D] p-4 text-sm text-white placeholder-zinc-500 focus:border-[#FF1E42] focus:outline-none"></textarea>
+            </div>
+
+            <label class="flex items-start gap-2.5 rounded-xl bg-white/5 p-3 text-xs text-zinc-300 cursor-pointer">
+              <input id="chatConsentCheckbox" type="checkbox" checked class="mt-0.5 h-4 w-4 accent-[#FF1E42]" />
+              <span>Saya menyatakan ini chat milik saya sendiri / sudah mendapat izin, dan data analisis hanya diproses lokal di browser (tidak disimpan permanen).</span>
+            </label>
+
+            <button type="button" onclick="analyzeChatProof()" class="w-full rounded-xl bg-[#FF1E42] py-3.5 text-sm font-extrabold text-white shadow-lg shadow-[#FF1E42]/25 hover:bg-[#e01637] cursor-pointer">
+              Bedah Chat Sekarang
+            </button>
+          </div>
+
+          <div class="lg:col-span-6 space-y-4">
+            <div id="chatAnalysisOutput" class="rounded-3xl border border-white/10 bg-[#141418] p-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Hasil Bedah Chat</div>
+              <h3 class="mt-1 font-display text-xl font-bold text-white">Belum ada chat yang dianalisa</h3>
+              <p class="mt-2 text-sm text-zinc-400">
+                Klik <strong>"Contoh Red Flag"</strong> atau <strong>"Contoh Green Flag"</strong>, lalu tekan <strong>Bedah Chat Sekarang</strong> untuk melihat pola balasan, indikator dingin/tengah malam, serta mode penenang anti-overthinking.
+              </p>
+            </div>
+
+            <div class="rounded-3xl border border-emerald-500/25 bg-[#141418] p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Anti-Overthinking Shield</span>
+                  <h4 class="font-display text-lg font-bold text-white">Tombol "Jangan Overthinking"</h4>
+                </div>
+                <button type="button" onclick="triggerCalmDown()" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-black hover:bg-emerald-400 cursor-pointer">
+                  Tenangkan Pikiran Sekarang
+                </button>
+              </div>
+              <p id="calmDownMessage" class="mt-3 rounded-2xl bg-[#0B0B0D] p-4 text-sm leading-relaxed text-zinc-300">
+                Ingat: balasan singkat atau telat kadang bukan tanda benci—bisa jadi sinyal HP jelek, lagi di jalan, atau lagi capek. Tarik napas 4 detik, buang pelan, dan cek fakta sebelum bikin skenario terburuk.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 4: TRANSLATE HATI ==================== -->
+    <section id="page-translate-hati" class="page-view hidden py-12 flex-1">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-6">
+          <button type="button" onclick="switchPage('beranda')" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">
+            ← Kembali ke Dashboard
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#FF4D8D]">Halaman Translate Hati</span>
+            <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">Kamus Bahasa Cowok &amp; Cewek + "Versi Dia"</h2>
+            <p class="mt-2 max-w-2xl text-sm text-zinc-400">
+              Karena <em>"gapapa"</em> versi cowok dan cewek sering beda makna. Pilih mode translate, cek bahasa tubuh &amp; voice note, atau simpan kamus khusus <strong>"Versi Dia"</strong>!
+            </p>
+          </div>
+          <div class="rounded-xl border border-amber-400/30 bg-amber-400/10 px-3.5 py-2 text-xs font-semibold text-amber-200">
+            Gambaran umum — tiap orang beda-beda ya!
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-7 rounded-3xl border border-white/10 bg-[#141418] p-6">
+            <div class="flex flex-wrap gap-2">
+              <button id="modeCowokBtn" type="button" onclick="setTranslateMode('cowok')" class="rounded-xl bg-[#FF1E42] px-4 py-2 text-xs font-extrabold text-white cursor-pointer">
+                Omongan Cowok → Artinya
+              </button>
+              <button id="modeCewekBtn" type="button" onclick="setTranslateMode('cewek')" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-extrabold text-zinc-300 hover:bg-white/10 cursor-pointer">
+                Omongan Cewek → Artinya
+              </button>
+              <button id="modeVersiDiaBtn" type="button" onclick="setTranslateMode('versidia')" class="rounded-xl border border-[#FF4D8D]/40 bg-[#FF4D8D]/10 px-4 py-2 text-xs font-extrabold text-[#FF85B3] hover:bg-[#FF4D8D]/20 cursor-pointer">
+                Kamus "Versi Dia"
+              </button>
+            </div>
+
+            <div class="mt-5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400">Ketik Kalimat atau Pilih Frasa Populer</label>
+              <div class="mt-2 flex gap-2">
+                <input id="translateInput" type="text" oninput="liveTranslate()" placeholder="Ketik misal: terserah, aku gapapa, oke, nanti aku kabarin..."
+                  class="w-full rounded-xl border border-white/15 bg-[#0B0B0D] px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-[#FF4D8D] focus:outline-none" />
+                <button type="button" onclick="liveTranslate()" class="rounded-xl bg-[#FF4D8D] px-5 py-3 text-sm font-extrabold text-black hover:bg-[#ff6aa0] cursor-pointer">
+                  Translate
+                </button>
+              </div>
+              <div id="quickPhraseChips" class="mt-3 flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div id="translateResultCard" class="mt-5 rounded-2xl border border-white/10 bg-[#0B0B0D] p-5 space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#FF85B3]">Terjemahan Isi Hati</div>
+              <div id="translatedMeaning" class="text-base font-bold text-white">Pilih atau ketik kalimat untuk melihat artinya.</div>
+              <div id="translatedBetterWay" class="text-xs leading-relaxed text-emerald-300"></div>
+            </div>
+
+            <div class="mt-6 border-t border-white/10 pt-5">
+              <div class="text-xs font-bold uppercase tracking-wider text-white">Simpan Kamus Khusus "Versi Dia"</div>
+              <p class="mt-1 text-xs text-zinc-400">Pasanganmu punya kode unik sendiri? Simpan di browser kamu biar nggak lupa.</p>
+              <div class="mt-3 grid gap-2 sm:grid-cols-3">
+                <input id="customPhraseInput" type="text" placeholder="Kalimat (misal: lagi ngopi)" class="rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2 text-xs text-white focus:outline-none" />
+                <input id="customMeaningInput" type="text" placeholder="Artinya versi dia (misal: lagi mikir tugas)" class="rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2 text-xs text-white focus:outline-none" />
+                <button type="button" onclick="addCustomVersiDia()" class="rounded-xl bg-white/15 px-3 py-2 text-xs font-bold text-white hover:bg-white/25 cursor-pointer">
+                  Simpan ke "Versi Dia"
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-3xl border border-white/10 bg-[#141418] p-6">
+              <h3 class="font-display text-lg font-bold text-white">Kamus Bahasa Tubuh &amp; Voice Note</h3>
+              <div class="mt-3 space-y-2.5 text-xs text-zinc-300">
+                <div class="rounded-xl bg-[#0B0B0D] p-3"><strong class="text-white">Cowok usap leher / ngeledekin terus:</strong> Sering kali tanda salting atau lagi cari perhatian, bukan benci.</div>
+                <div class="rounded-xl bg-[#0B0B0D] p-3"><strong class="text-white">Cewek mainin rambut / ketawa walau garing:</strong> Indikasi nyaman atau salting saat ngobrol.</div>
+                <div class="rounded-xl bg-[#0B0B0D] p-3"><strong class="text-white">VN suara pelan + kekeh kecil:</strong> Biasanya lagi salting atau hati-hati ngomong.</div>
+                <div class="rounded-xl bg-[#0B0B0D] p-3"><strong class="text-white">VN "hmm" 2 detik datar:</strong> Lagi badmood/bete — beri jeda sebentar sebelum bahas topik berat.</div>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-white/10 bg-[#141418] p-6">
+              <h3 class="font-display text-lg font-bold text-white">Peta Cara Nunjukin Sayang</h3>
+              <div class="mt-3 grid gap-3 text-xs sm:grid-cols-2">
+                <div class="rounded-xl border border-white/10 bg-[#0B0B0D] p-3.5">
+                  <div class="font-bold text-sky-400">Pola Umum Cowok</div>
+                  <p class="mt-1 text-zinc-300">Sering lewat aksi nyata &amp; solusi praktis (anterin, benerin barang, beliin makanan) ketimbang kata-kata panjang.</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-[#0B0B0D] p-3.5">
+                  <div class="font-bold text-[#FF85B3]">Pola Umum Cewek</div>
+                  <p class="mt-1 text-zinc-300">Sering lewat perhatian detail, cerita perasaan, &amp; validasi emosional ("udah makan belum?", kirim meme/cerita).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 5: BUCIN, RAMALAN JODOH & CEK MANTAN ==================== -->
+    <section id="page-kalkulator" class="page-view hidden bg-[#101014] py-12 flex-1">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-6">
+          <button type="button" onclick="switchPage('beranda')" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">
+            ← Kembali ke Dashboard
+          </button>
+        </div>
+
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Halaman Kalkulator &amp; Radar</span>
+        <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">Kalkulator Bucin, Ramalan Jodoh &amp; Cek Mantan</h2>
+        <p class="mt-2 text-sm text-zinc-400">
+          <em>Disclaimer:</em> 100% buat hiburan &amp; iseng seru-seruan! Jodoh dan keputusan hubungan tetap di tangan kalian dan Tuhan.
+        </p>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+          <div class="rounded-3xl border border-white/10 bg-[#141418] p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Kalkulator Bucin</h3>
+              <p class="mt-1 text-xs text-zinc-400">Cek kadar bucin kamu berdasarkan inisiatif chat &amp; durasi.</p>
+
+              <div class="mt-4 space-y-3 text-xs">
+                <input id="bucinMyName" type="text" placeholder="Nama kamu" class="w-full rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2.5 text-white focus:outline-none" />
+                <input id="bucinCrushName" type="text" placeholder="Nama gebetan / pacar" class="w-full rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2.5 text-white focus:outline-none" />
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="text-[11px] text-zinc-400">Chat duluan (kamu)</label>
+                    <input id="bucinFirstChatMe" type="number" min="0" value="12" class="mt-1 w-full rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2 text-white focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] text-zinc-400">Chat duluan (dia)</label>
+                    <input id="bucinFirstChatThem" type="number" min="0" value="2" class="mt-1 w-full rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2 text-white focus:outline-none" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <button type="button" onclick="calcBucin()" class="w-full rounded-xl bg-[#FF1E42] py-2.5 text-xs font-extrabold text-white hover:bg-[#e01637] cursor-pointer">
+                Hitung Kadar Bucin
+              </button>
+              <div id="bucinResult" class="mt-3 rounded-2xl bg-[#0B0B0D] p-3.5 text-xs leading-relaxed text-zinc-300">
+                Masukkan data lalu klik hitung.
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-[#141418] p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Ramalan Jodoh (Positif &amp; Kocak)</h3>
+              <p class="mt-1 text-xs text-zinc-400">Selalu ada sisi positif &amp; ruang usaha bareng—nggak bikin galau!</p>
+
+              <div class="mt-4 space-y-3 text-xs">
+                <input id="jodohName1" type="text" placeholder="Nama pertama" class="w-full rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2.5 text-white focus:outline-none" />
+                <input id="jodohName2" type="text" placeholder="Nama kedua" class="w-full rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2.5 text-white focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <button type="button" onclick="calcJodoh()" class="w-full rounded-xl bg-[#FF4D8D] py-2.5 text-xs font-extrabold text-black hover:bg-[#ff6aa0] cursor-pointer">
+                Cek Kecocokan Seru-Seruan
+              </button>
+              <div id="jodohResult" class="mt-3 rounded-2xl bg-[#0B0B0D] p-3.5 text-xs leading-relaxed text-zinc-300">
+                Masukkan dua nama untuk melihat ramalan kocak.
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-[#141418] p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Cek Mantan — Move On?</h3>
+              <p class="mt-1 text-xs text-zinc-400">Radar iseng zodiak mantan (cuma buat hiburan, jangan baper!).</p>
+
+              <div class="mt-4 space-y-3 text-xs">
+                <input id="exNameInput" type="text" placeholder="Nama / inisial mantan" class="w-full rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2.5 text-white focus:outline-none" />
+                <select id="exZodiacSelect" class="w-full rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2.5 text-white focus:outline-none">
+                  <option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option>
+                  <option>Leo</option><option>Virgo</option><option selected>Libra</option><option>Scorpio</option>
+                  <option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <button type="button" onclick="checkExStatus()" class="w-full rounded-xl border border-white/20 bg-white/10 py-2.5 text-xs font-extrabold text-white hover:bg-white/20 cursor-pointer">
+                Scan Status Mantan
+              </button>
+              <div id="exResult" class="mt-3 rounded-2xl bg-[#0B0B0D] p-3.5 text-xs leading-relaxed text-zinc-300">
+                Pilih zodiak mantan lalu klik scan.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 6: MINI GAMES ==================== -->
+    <section id="page-mini-games" class="page-view hidden py-12 flex-1">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-6">
+          <button type="button" onclick="switchPage('beranda')" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">
+            ← Kembali ke Dashboard
+          </button>
+        </div>
+
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Halaman Mini Game</span>
+        <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">Game "Hindari Red Flag" &amp; Swipe Kartu</h2>
+        <p class="mt-2 text-sm text-zinc-400">
+          Mainkan game <strong>Hindari Red Flag</strong> (3x kena red flag = game over!) dan uji instingmu di <strong>Kartu Red Flag vs Green Flag</strong>.
+        </p>
+
+        <div class="mt-8 grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7 rounded-3xl border border-white/10 bg-[#141418] p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display text-xl font-bold text-white">Hindari Red Flag (Canvas Game)</h3>
+                <p class="text-xs text-zinc-400">Gunakan tombol panah ← → atau tombol kiri/kanan. Tangkap Green Flag (+10), hindari Red Flag!</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-bold">
+                <span class="rounded-lg bg-white/10 px-3 py-1.5">Skor: <span id="gameScore">0</span></span>
+                <span class="rounded-lg bg-[#FF1E42]/20 px-3 py-1.5 text-[#FF6B84]">Kena: <span id="gameHits">0</span>/3</span>
+              </div>
+            </div>
+
+            <div class="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0B0D]">
+              <canvas id="dodgeGameCanvas" width="600" height="320" class="w-full block"></canvas>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex gap-2">
+                <button type="button" onclick="movePlayer(-1)" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold hover:bg-white/10 cursor-pointer">← Kiri</button>
+                <button type="button" onclick="movePlayer(1)" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold hover:bg-white/10 cursor-pointer">Kanan →</button>
+              </div>
+              <button type="button" onclick="startDodgeGame()" class="rounded-xl bg-[#FF1E42] px-5 py-2 text-xs font-extrabold text-white hover:bg-[#e01637] cursor-pointer">
+                Mulai / Ulangi Game
+              </button>
+            </div>
+            <div id="gameStatusText" class="mt-3 text-xs font-semibold text-amber-300">Klik "Mulai / Ulangi Game" untuk bermain.</div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-3xl border border-white/10 bg-[#141418] p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-xl font-bold text-white">Kartu Red vs Green Flag</h3>
+                <span id="swipeCounter" class="text-xs font-bold text-zinc-400">Kartu 1 / 6</span>
+              </div>
+              <p class="mt-1 text-xs text-zinc-400">Tentukan apakah situasi ini RED FLAG (kiri) atau GREEN FLAG (kanan).</p>
+
+              <div id="swipeCardBox" class="mt-5 flex min-h-[190px] flex-col items-center justify-center rounded-2xl border border-white/15 bg-[#0B0B0D] p-6 text-center">
+                <span class="rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-zinc-300">Situasi Pasangan</span>
+                <p id="swipeCardText" class="mt-4 text-base font-bold text-white"></p>
+              </div>
+              <div id="swipeFeedback" class="mt-3 min-h-[36px] text-center text-xs font-semibold text-zinc-300"></div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <button type="button" onclick="answerSwipeCard('red')" class="rounded-xl border border-[#FF1E42]/50 bg-[#FF1E42]/15 py-3 text-xs font-extrabold text-[#FF6B84] hover:bg-[#FF1E42]/25 cursor-pointer">
+                RED FLAG (Kiri)
+              </button>
+              <button type="button" onclick="answerSwipeCard('green')" class="rounded-xl border border-emerald-500/50 bg-emerald-500/15 py-3 text-xs font-extrabold text-emerald-300 hover:bg-emerald-500/25 cursor-pointer">
+                GREEN FLAG (Kanan)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 7: CURHAT VOTING + JURNAL PRIBADI ==================== -->
+    <section id="page-curhat-jurnal" class="page-view hidden bg-[#101014] py-12 flex-1">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-6">
+          <button type="button" onclick="switchPage('beranda')" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">
+            ← Kembali ke Dashboard
+          </button>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#FF1E42]">Halaman Curhat</span>
+              <h2 class="mt-1 font-display text-3xl font-bold text-white">Pusat Curhat + Voting Netizen</h2>
+              <p class="mt-1 text-xs text-zinc-400">
+                Aturan ketat: <strong>dilarang menyebut nama asli/aib orang atau kata kasar/bully</strong>. Filter otomatis aktif di browser!
+              </p>
+            </div>
+
+            <div class="rounded-3xl border border-white/10 bg-[#141418] p-5 space-y-3">
+              <textarea id="confessionInput" rows="3" maxlength="240" placeholder="Tulis curhatan anonim kamu di sini (tanpa nama orang &amp; tanpa kata kasar)..."
+                class="w-full rounded-xl border border-white/15 bg-[#0B0B0D] p-3 text-sm text-white placeholder-zinc-500 focus:border-[#FF1E42] focus:outline-none"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="confessionAlert" class="text-xs font-semibold text-amber-300"></span>
+                <button type="button" onclick="postConfession()" class="rounded-xl bg-[#FF1E42] px-5 py-2.5 text-xs font-extrabold text-white hover:bg-[#e01637] cursor-pointer">
+                  Kirim Curhat Anonim
+                </button>
+              </div>
+            </div>
+
+            <div id="confessionList" class="space-y-3"></div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Halaman Jurnal</span>
+              <h2 class="mt-1 font-display text-2xl font-bold text-white">Jurnal Bukti &amp; Perasaan</h2>
+              <p class="mt-1 text-xs text-zinc-400">
+                Tersimpan lokal di perangkatmu saja (mode privat) untuk mencatat fakta kejadian atau refleksi perasaan.
+              </p>
+            </div>
+
+            <div class="rounded-3xl border border-white/10 bg-[#141418] p-5 space-y-3">
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <select id="journalTypeSelect" class="rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2 text-white focus:outline-none">
+                  <option value="Bukti Kejadian">Bukti Kejadian</option>
+                  <option value="Jurnal Perasaan">Jurnal Perasaan</option>
+                </select>
+                <input id="journalDateInput" type="date" class="rounded-xl border border-white/15 bg-[#0B0B0D] px-3 py-2 text-white focus:outline-none" />
+              </div>
+              <textarea id="journalNoteInput" rows="3" placeholder="Catat tanggal, fakta kejadian, atau perasaan kamu hari ini..."
+                class="w-full rounded-xl border border-white/15 bg-[#0B0B0D] p-3 text-xs text-white placeholder-zinc-500 focus:border-sky-400 focus:outline-none"></textarea>
+              <button type="button" onclick="addJournalEntry()" class="w-full rounded-xl bg-sky-500 py-2.5 text-xs font-extrabold text-black hover:bg-sky-400 cursor-pointer">
+                Simpan Catatan Pribadi
+              </button>
+            </div>
+
+            <div id="journalList" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 8: KIT DARURAT, RODA NASIB & TEMPLATE ==================== -->
+    <section id="page-darurat" class="page-view hidden py-12 flex-1">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="mb-6">
+          <button type="button" onclick="switchPage('beranda')" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-bold text-zinc-300 hover:bg-white/10 cursor-pointer">
+            ← Kembali ke Dashboard
+          </button>
+        </div>
+
+        <span class="text-xs font-bold uppercase tracking-widest text-[#FF1E42]">Halaman Kit Darurat</span>
+        <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">Kit Darurat, Roda Nasib &amp; Template Chat</h2>
+        <p class="mt-2 max-w-2xl text-sm text-zinc-400">
+          Butuh jalan keluar hubungan yang tidak sehat, redakan ribut tanpa teriak-teriak, atau butuh kalimat putus/salam sayang yang pas? Semua ada di sini.
+        </p>
+
+        <div class="mt-8 grid gap-6 lg:grid-cols-3">
+          <div class="rounded-3xl border border-[#FF1E42]/40 bg-[#141418] p-6">
+            <h3 class="font-display text-xl font-bold text-[#FF6B84]">Tombol Kabur &amp; Keselamatan</h3>
+            <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-zinc-300">
+              <li>1. <strong>Utamakan keamanan fisik &amp; mental:</strong> Jika hubungan disertai ancaman, paksaan, atau kekerasan, jangan hadapi sendirian.</li>
+              <li>2. <strong>Libatkan orang terpercaya:</strong> Ceritakan ke sahabat, keluarga, atau kakak tingkat/konselor kampus yang aman.</li>
+              <li>3. <strong>Amankan bukti &amp; akun:</strong> Simpan catatan penting di tempat aman, ganti password akun pribadi, dan atur batas kontak secara bertahap bila perlu.</li>
+            </ul>
+            <div class="mt-4 rounded-2xl border border-white/10 bg-[#0B0B0D] p-3.5 text-xs">
+              <div class="font-bold text-white">Layanan Bantuan Resmi di Indonesia:</div>
+              <div class="mt-1 text-zinc-300"><strong>SAPA 129</strong> (KemenPPPA — Sahabat Perempuan &amp; Anak: Call/WA 08111-129-129)</div>
+              <div class="mt-0.5 text-zinc-400"><strong>119</strong> (Layanan Darurat Kesehatan &amp; Ambulans)</div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-[#141418] p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-white">Roda Nasib (Pas Lagi Ribut)</h3>
+              <p class="mt-1 text-xs text-zinc-400">Daripada saling ngegas, puter roda ini buat mencairkan suasana dulu.</p>
+              <div id="wheelOutcome" class="mt-5 flex min-h-[120px] items-center justify-center rounded-2xl border border-white/10 bg-[#0B0B0D] p-4 text-center text-sm font-bold text-amber-300">
+                Klik "Puter Roda Nasib" untuk dapat aksi damai!
+              </div>
+            </div>
+            <button type="button" onclick="spinPeaceWheel()" class="mt-5 w-full rounded-xl bg-amber-400 py-3 text-xs font-extrabold text-black hover:bg-amber-300 cursor-pointer">
+              Puter Roda Nasib
+            </button>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-[#141418] p-6">
+            <h3 class="font-display text-xl font-bold text-white">Template Chat Siap Kirim</h3>
+            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <button type="button" onclick="selectTemplate('kalem')" class="rounded-lg bg-white/10 px-2.5 py-1.5 hover:bg-white/20 cursor-pointer">Putus Kalem</button>
+              <button type="button" onclick="selectTemplate('tegas')" class="rounded-lg bg-white/10 px-2.5 py-1.5 hover:bg-white/20 cursor-pointer">Putus Tegas</button>
+              <button type="button" onclick="selectTemplate('kangen')" class="rounded-lg bg-white/10 px-2.5 py-1.5 hover:bg-white/20 cursor-pointer">PDKT / Kangen</button>
+              <button type="button" onclick="selectTemplate('maaf')" class="rounded-lg bg-white/10 px-2.5 py-1.5 hover:bg-white/20 cursor-pointer">Minta Maaf Tulus</button>
+            </div>
+            <div id="templateBox" class="mt-4 rounded-2xl bg-[#0B0B0D] p-4 text-xs leading-relaxed text-zinc-200">
+              "Maaf ya, setelah dipikirkan pelan-pelan, aku merasa arah dan kebutuhan kita sudah berbeda. Terima kasih buat waktu dan ceritanya selama ini."
+            </div>
+            <button type="button" onclick="copyTemplateText()" class="mt-3 w-full rounded-xl border border-white/20 bg-white/5 py-2.5 text-xs font-bold text-white hover:bg-white/10 cursor-pointer">
+              Salin Template Chat
+            </button>
+            <div id="copyFeedback" class="mt-1.5 text-center text-[11px] font-semibold text-emerald-400"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#08080A] px-4 py-8 text-center text-xs text-zinc-500">
+      <div class="mx-auto max-w-4xl space-y-2">
+        <div class="font-display text-sm font-bold text-zinc-300">RED FLAG DETECTOR &amp; TRANSLATE HATI</div>
+        <p>Dibuat untuk edukasi komunikasi, refleksi diri, dan hiburan ringan. Tetap utamakan rasa hormat, batasan sehat, dan obrolan langsung.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
